@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Fitness My Rule — Science-Based Fitness</title>
+  <meta name="description" content="Science-based fitness coaching for muscle gain, fat loss, strength, recovery, and nutrition." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#121933;
+      --panel-2:#172042;
+      --text:#eef2ff;
+      --muted:#b8c0e0;
+      --accent:#6ee7b7;
+      --accent-2:#60a5fa;
+      --line:rgba(255,255,255,.10);
+      --shadow:0 20px 50px rgba(0,0,0,.25);
+      --radius:20px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:linear-gradient(180deg,#0a1020 0%, #0c1430 40%, #09101f 100%);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(var(--max), calc(100% - 32px)); margin:auto}
+    .nav{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter:blur(14px);
+      background:rgba(10,16,32,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{display:flex; gap:12px; align-items:center; font-weight:800; letter-spacing:.3px}
+    .logo{
+      width:42px; height:42px; border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid; place-items:center; color:#08111e; font-weight:900;
+      box-shadow:var(--shadow);
+    }
+    .nav-links{display:flex; gap:22px; align-items:center; color:var(--muted)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px; border:none; cursor:pointer;
+      padding:14px 20px; border-radius:14px; font-weight:700;
+      transition:.25s transform,.25s opacity,.25s background;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#09101f;
+      box-shadow:var(--shadow);
+    }
+    .btn-secondary{
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      color:var(--text);
+    }
+    .hero{
+      padding:72px 0 48px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:28px;
+      align-items:center;
+    }
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px; border-radius:999px;
+      background:rgba(110,231,183,.12);
+      border:1px solid rgba(110,231,183,.24);
+      color:#c9ffe9; font-size:.94rem; font-weight:700;
+      margin-bottom:16px;
+    }
+    h1{
+      font-size:clamp(2.3rem,5vw,4.4rem);
+      line-height:1.02;
+      margin:0 0 16px;
+      letter-spacing:-1.6px;
+    }
+    .lead{
+      font-size:1.08rem; color:var(--muted); max-width:62ch; margin-bottom:26px;
+    }
+    .hero-cta{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:22px}
+    .mini-stats{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px;
+    }
+    .stat{
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+    }
+    .stat strong{display:block; font-size:1.45rem}
+    .hero-card, .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-card{padding:24px}
+    .stack{display:grid; gap:16px}
+    .method{
+      display:grid; grid-template-columns:48px 1fr; gap:14px; align-items:start;
+      padding:14px; background:rgba(255,255,255,.04); border-radius:16px;
+      border:1px solid rgba(255,255,255,.06);
+    }
+    .icon{
+      width:48px; height:48px; border-radius:14px;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(110,231,183,.18), rgba(96,165,250,.18));
+      font-size:1.25rem;
+    }
+    section{padding:28px 0}
+    .section-title{
+      font-size:clamp(1.7rem,3vw,2.5rem);
+      letter-spacing:-.8px; margin:0 0 10px;
+    }
+    .section-text{color:var(--muted); max-width:70ch; margin:0 0 24px}
+    .grid-3, .grid-2{
+      display:grid; gap:18px;
+    }
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .service, .price, .faq, .feature{
+      padding:22px;
+    }
+    .service h3, .price h3, .faq h3{margin:10px 0 8px}
+    .service p, .price p, .faq p{color:var(--muted); margin:0}
+    .checklist{padding:0; margin:16px 0 0; list-style:none; display:grid; gap:10px}
+    .checklist li{
+      padding-left:28px; position:relative; color:var(--muted);
+    }
+    .checklist li:before{
+      content:"✓"; position:absolute; left:0; top:0; color:var(--accent); font-weight:900;
+    }
+    .price .tag{
+      display:inline-block; margin-bottom:10px; font-size:.85rem;
+      padding:6px 10px; border-radius:999px;
+      background:rgba(96,165,250,.15); color:#ddecff; border:1px solid rgba(96,165,250,.25)
+    }
+    .price-value{
+      font-size:2.2rem; font-weight:900; letter-spacing:-1px; margin:6px 0 8px;
+    }
+    .highlight{
+      outline:2px solid rgba(110,231,183,.35);
+      transform:translateY(-4px);
+    }
+    .cta-band{
+      padding:28px;
+      display:flex; align-items:center; justify-content:space-between; gap:20px;
+      flex-wrap:wrap;
+    }
+    form{display:grid; gap:14px}
+    input, textarea, select{
+      width:100%;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      color:var(--text);
+      border-radius:14px;
+      padding:14px 16px;
+      font:inherit;
+    }
+    textarea{min-height:120px; resize:vertical}
+    footer{
+      padding:32px 0 48px; color:var(--muted);
+      border-top:1px solid var(--line); margin-top:36px;
+    }
+    .footer-grid{
+      display:grid; grid-template-columns:1.2fr .8fr; gap:18px;
+    }
+    .small{font-size:.95rem}
+    .kpi-row{display:grid; gap:16px; grid-template-columns:repeat(4,1fr)}
+    .kpi{
+      text-align:center; padding:18px; border-radius:16px;
+      background:rgba(255,255,255,.04); border:1px solid var(--line)
+    }
+    .kpi strong{display:block; font-size:1.55rem}
+    
+    .pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .pay-card{padding:22px}
+    .pay-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .btn-pay{
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      color:var(--text);
+      padding:12px 16px;
+      border-radius:12px;
+      font-weight:700;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .btn-pay:hover{transform:translateY(-1px)}
+    .muted-note{color:var(--muted);font-size:.92rem}
+    .wa-float{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:25;
+      width:58px;
+      height:58px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      background:#25D366;
+      color:white;
+      font-size:1.55rem;
+      box-shadow:0 18px 40px rgba(0,0,0,.28);
+      border:2px solid rgba(255,255,255,.18);
+    }
+    .wa-float:hover{transform:translateY(-2px)}
+
+    @media (max-width: 980px){
+      .hero-grid,.grid-3,.grid-2,.footer-grid,.kpi-row{grid-template-columns:1fr}
+      .nav-links a:not(.btn){display:none}
+      .mini-stats{grid-template-columns:1fr}
+      .highlight{transform:none}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <div class="logo">NP</div>
+        <div>
+          <div>My Fitness My Rule</div>
+          <div style="font-size:.8rem;color:var(--muted);font-weight:600">Science-based fitness business</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#method">Method</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact" class="btn btn-primary">Book a Call</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Evidence-based coaching • Training • Nutrition • Recovery</div>
+        <h1>Build a fitness coaching business website that sells clarity, trust, and results.</h1>
+        <p class="lead">
+          This page is designed around a simple coaching logic: assess the client, personalize the plan,
+          reply to clients online, track progress, and adjust based on recovery, nutrition, and performance.
+          Use it as a launch-ready homepage for an online fitness business.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">Start Your Business</a>
+          <a class="btn btn-secondary" href="#services">See Services</a>
+          <a class="btn btn-secondary" href="https://wa.me/9779801158809" target="_blank" rel="noopener">WhatsApp Chat</a>
+        </div>
+
+        <div class="mini-stats">
+          <div class="stat">
+            <strong>1:1</strong>
+            Personalized coaching
+          </div>
+          <div class="stat">
+            <strong>4 pillars</strong>
+            Training, nutrition, recovery, accountability
+          </div>
+          <div class="stat">
+            <strong>Weekly</strong>
+            Feedback and program adjustments
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3 style="margin-top:0">Your coaching method</h3>
+        <div class="stack">
+          <div class="method">
+            <div class="icon">1</div>
+            <div>
+              <strong>Assess</strong>
+              <div class="small" style="color:var(--muted)">Fitness level, goals, schedule, injuries, food habits, and lifestyle.</div>
+            </div>
+          </div>
+          <div class="method">
+            <div class="icon">2</div>
+            <div>
+              <strong>Personalize</strong>
+              <div class="small" style="color:var(--muted)">Build a realistic program with exercise selection, sets, reps, RPE, and nutrition guidance.</div>
+            </div>
+          </div>
+          <div class="method">
+            <div class="icon">3</div>
+            <div>
+              <strong>Track</strong>
+              <div class="small" style="color:var(--muted)">Monitor body weight, workouts, sleep, stress, soreness, and adherence.</div>
+            </div>
+          </div>
+          <div class="method">
+            <div class="icon">4</div>
+            <div>
+              <strong>Adjust</strong>
+              <div class="small" style="color:var(--muted)">Update volume, intensity, food intake, and recovery strategies based on feedback.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="card cta-band">
+        <div>
+          <h2 style="margin:0 0 8px">Position your business as premium and scientific.</h2>
+          <div class="section-text" style="margin:0">Clear process beats vague motivation. This layout helps prospects understand exactly how you work.</div>
+        </div>
+        <a class="btn btn-primary" href="#pricing">View Packages</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Services</h2>
+      <p class="section-text">
+        Choose a service structure that matches your audience: fat loss clients, strength clients, beginners, or busy professionals.
+      </p>
+      <div class="grid-3">
+        <div class="card service">
+          <div class="icon">🏋️</div>
+          <h3>Personal Training Programs</h3>
+          <p>Custom weekly plans with exercise selection, sets, reps, rest times, and effort guidance.</p>
+          <ul class="checklist">
+            <li>Hypertrophy, fat loss, strength, or general health</li>
+            <li>Gym, home, or hybrid setup</li>
+            <li>Built around time, equipment, and experience</li>
+          </ul>
+        </div>
+        <div class="card service">
+          <div class="icon">🥗</div>
+          <h3>Nutrition Coaching</h3>
+          <p>Simple, sustainable nutrition with habits, meal structure, portion control, and micronutrient awareness.</p>
+          <ul class="checklist">
+            <li>Calorie and protein targets</li>
+            <li>Food quality and meal timing</li>
+            <li>Diet review and supplement guidance</li>
+          </ul>
+        </div>
+        <div class="card service">
+          <div class="icon">📈</div>
+          <h3>Online Support & Progress Tracking</h3>
+          <p>Reply-based online coaching with weekly reviews to improve adherence, reduce guesswork, and make faster decisions.</p>
+          <ul class="checklist">
+            <li>Body weight and photo check-ins</li>
+            <li>Recovery and stress monitoring</li>
+            <li>Program adjustments every week</li>
+            <li>Online replies for client questions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="container">
+      <h2 class="section-title">The coaching logic behind the business</h2>
+      <p class="section-text">
+        A good coaching brand should explain not only what it offers, but why clients should trust it.
+        This framework is easy to communicate on a webpage and easy to sell.
+      </p>
+
+      <div class="grid-2">
+        <div class="card feature">
+          <h3>1. Needs analysis</h3>
+          <p class="section-text" style="margin-bottom:0">
+            Every client starts with an intake covering goals, training history, injuries, schedule, food preferences, and current barriers.
+          </p>
+        </div>
+        <div class="card feature">
+          <h3>2. Specificity</h3>
+          <p class="section-text" style="margin-bottom:0">
+            Programs are aligned with the exact outcome: muscle gain, weight loss, strength, endurance, or general fitness.
+          </p>
+        </div>
+        <div class="card feature">
+          <h3>3. Stimulus vs fatigue</h3>
+          <p class="section-text" style="margin-bottom:0">
+            Exercise selection and volume are chosen to produce enough progress without overwhelming recovery.
+          </p>
+        </div>
+        <div class="card feature">
+          <h3>4. Recovery-based adjustment</h3>
+          <p class="section-text" style="margin-bottom:0">
+            Sleep, soreness, joint discomfort, energy, and stress help determine when to push and when to pull back.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">What makes this business credible</h2>
+      <div class="kpi-row">
+        <div class="kpi"><strong>Custom</strong><span class="small">No copy-paste plans</span></div>
+        <div class="kpi"><strong>Simple</strong><span class="small">Easy to follow systems</span></div>
+        <div class="kpi"><strong>Measured</strong><span class="small">Data-driven check-ins</span></div>
+        <div class="kpi"><strong>Adaptive</strong><span class="small">Weekly updates</span></div>
+      </div>
+    </div>
+  </section>
+
+  
+<section id="pricing">
+    <div class="container">
+      <h2 class="section-title">Diet Consultation Packages</h2>
+      <p class="section-text">Here is a cleaner package structure for online nutrition support and reply-based consultation.</p>
+      <div class="grid-3">
+        <div class="card price">
+          <div class="tag">Quick Start</div>
+          <h3>1-Day Diet Consultation</h3>
+          <div class="price-value">$29 / NPR 3,900<span style="font-size:1rem;font-weight:700;color:var(--muted)"> one time</span></div>
+          <p>Best for people who want a fast review of their current diet and simple action steps.</p>
+          <ul class="checklist">
+            <li>Diet review</li>
+            <li>1-day consultation support</li>
+            <li>Macro and meal guidance</li>
+            <li>Online replies during the consultation window</li>
+          </ul>
+          <div class="pay-actions">
+            <a class="btn btn-primary" href="https://wa.me/9779801158809?text=I%20want%201-day%20diet%20consultation" target="_blank" rel="noopener">Order via WhatsApp</a>
+            <a class="btn-pay" href="https://wa.me/9779801158809?text=I%20want%201-day%20diet%20consultation" target="_blank" rel="noopener">Chat & Pay</a>
+          </div>
+        </div>
+
+        <div class="card price highlight">
+          <div class="tag">Most Popular</div>
+          <h3>1-Week Diet Consultation</h3>
+          <div class="price-value">$89 / NPR 11,900<span style="font-size:1rem;font-weight:700;color:var(--muted)"> per week</span></div>
+          <p>Best for clients who want accountability, daily direction, and nutrition adjustments through the week.</p>
+          <ul class="checklist">
+            <li>Initial diet assessment</li>
+            <li>7 days of online replies</li>
+            <li>Meal structure and protein targets</li>
+            <li>Adjustment based on hunger, energy, and adherence</li>
+          </ul>
+          <div class="pay-actions">
+            <a class="btn btn-primary" href="https://wa.me/9779801158809?text=I%20want%201-week%20diet%20consultation" target="_blank" rel="noopener">Order via WhatsApp</a>
+            <a class="btn-pay" href="https://wa.me/9779801158809?text=I%20want%201-week%20diet%20consultation" target="_blank" rel="noopener">Chat & Pay</a>
+          </div>
+        </div>
+
+        <div class="card price">
+          <div class="tag">Best Value</div>
+          <h3>1-Month Diet Coaching</h3>
+          <div class="price-value">$249 / NPR 33,000<span style="font-size:1rem;font-weight:700;color:var(--muted)"> per month</span></div>
+          <p>Best for serious clients who want sustained support, habit building, and full monthly nutrition guidance.</p>
+          <ul class="checklist">
+            <li>Full monthly diet coaching</li>
+            <li>Priority online replies</li>
+            <li>Weekly adjustments</li>
+            <li>Habit coaching and accountability</li>
+          </ul>
+          <div class="pay-actions">
+            <a class="btn btn-primary" href="https://wa.me/9779801158809?text=I%20want%201-month%20diet%20coaching" target="_blank" rel="noopener">Order via WhatsApp</a>
+            <a class="btn-pay" href="https://wa.me/9779801158809?text=I%20want%201-month%20diet%20coaching" target="_blank" rel="noopener">Chat & Pay</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  
+<section id="book-pay">
+    <div class="container">
+      <h2 class="section-title">Book and pay online</h2>
+      <p class="section-text">This section makes the page feel more launch-ready. Replace the demo payment links, WhatsApp number, and booking link with your real ones before publishing.</p>
+      <div class="grid-2">
+        <div class="card pay-card">
+          <h3>Payment setup</h3>
+          <p class="section-text">Use Stripe for cards and Chat & Pay as a backup. These buttons are already placed under each package, so a client can buy immediately from the pricing section.</p>
+          <ul class="checklist">
+            <li>Replace each Stripe link with your real payment link</li>
+            <li>Replace each Chat & Pay URL with your own Chat & Pay.Me or checkout URL</li>
+            <li>Keep package names identical across your page and payment pages</li>
+          </ul>
+          <p class="muted-note">Current payment buttons are demo placeholders.</p>
+        </div>
+        <div class="card pay-card">
+          <h3>Fast booking flow</h3>
+          <p class="section-text">A simple business flow is: choose package → pay → message on WhatsApp → fill intake form.</p>
+          <div class="pay-actions">
+            <a class="btn btn-primary" href="https://calendly.com/yourbusiness" target="_blank" rel="noopener">Book on Calendly</a>
+            <a class="btn-pay" href="#contact">Go to Contact Form</a>
+          </div>
+          <ul class="checklist">
+            <li>Use Calendly or TidyCal for booking</li>
+            <li>Send clients an intake form after payment</li>
+            <li>Reply through WhatsApp, email, or Telegram</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section>
+    <div class="container grid-2">
+      <div class="card faq">
+        <h2 class="section-title" style="font-size:2rem">FAQ</h2>
+        <h3>Who is this for?</h3>
+        <p>Beginners, busy professionals, and intermediate lifters who want a clear plan and accountability.</p>
+        <h3 style="margin-top:18px">How does online replying work?</h3>
+        <p>You can offer reply-based support through email, WhatsApp, Telegram, Instagram, or a client portal. This page is structured to sell that kind of service clearly.</p>
+        <h3 style="margin-top:18px">Do I need a gym?</h3>
+        <p>No. Programs can be built for home, gym, or minimal-equipment setups.</p>
+        <h3 style="margin-top:18px">How quickly will I see results?</h3>
+        <p>Most clients notice improved structure and adherence immediately. Physical results depend on consistency, recovery, and starting point.</p>
+      </div>
+
+      <div class="card faq" id="contact">
+        <h2 class="section-title" style="font-size:2rem">Contact / Book a Diet Consultation</h2>
+        <p class="section-text">Connect this form to Formspree, Netlify Forms, or your CRM later. You can also promise reply-based support such as: "Replies within 2-12 hours during business days."</p>
+        <form onsubmit="handleSubmit(event)">
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Email address" required />
+          <select required>
+            <option value="">Main goal</option>
+            <option>Fat loss</option>
+            <option>Muscle gain</option>
+            <option>Strength</option>
+            <option>General health</option>
+          </select>
+          <textarea placeholder="Tell me about your schedule, training level, and biggest challenge."></textarea>
+          <button class="btn btn-primary" type="submit">Request Consultation</button>
+        </form>
+        <p id="formMessage" class="small" style="color:var(--muted);margin-top:12px"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:10px">
+          <div class="logo">NP</div>
+          <div>My Fitness My Rule</div>
+        </div>
+        <div class="small">
+          Science-based online coaching for people who want a structured system, not random advice.
+        </div>
+      </div>
+      <div class="small">
+        <strong style="color:var(--text)">Business tip:</strong> To get clients faster, pair this page with:
+        an intake form, a Calendly link, 3 testimonial screenshots, and one clear transformation offer.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      document.getElementById('formMessage').textContent =
+        'Thanks — this demo form is working on the page, but you still need to connect it to email or a CRM.';
+      e.target.reset();
+    }
+  </script>
+
+  <a class="wa-float" href="https://wa.me/9779801158809?text=Hi%20I%20want%20a%20diet%20consultation" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+</body>
+</html>
